@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Upload Document";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Upload Supporting Document</h2>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Document Upload
+    </div>
+    <div class="card-body">
+        <form>
+            <div class="mb-3">
+                <label for="fileUpload" class="form-label">Choose File:</label>
+                <input type="file" id="fileUpload" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+    </div>
+</div>

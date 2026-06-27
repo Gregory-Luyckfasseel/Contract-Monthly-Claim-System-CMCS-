@@ -1,0 +1,31 @@
+﻿@model IEnumerable<CMCS.Models.Claim>
+
+<h2>Approved Claims</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Lecturer</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Report</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.Lecturer.FirstName @claim.Lecturer.LastName</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.HourlyRate</td>
+                <td>@claim.TotalAmount</td>
+                <td>@claim.SubmissionDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-primary" href="/HR/ClaimReport/@claim.ClaimID">Generate Report</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,41 @@
+﻿@model List<CMCS.Models.Claim>
+
+@{
+    ViewData["Title"] = "My Claims";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">My Claims</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>View</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.SubmissionDate.ToString("yyyy-MM-dd")</td>
+                <td>@claim.HoursWorked</td>
+                <td>@claim.HourlyRate.ToString("N2")</td>
+                <td>@claim.TotalAmount.ToString("N2")</td>
+                <td>
+                    <span class="badge @(claim.Status == "Pending" ? "bg-warning text-dark" :
+                                                                claim.Status == "Approved" ? "bg-success" : "bg-danger")">
+                    @claim.Status
+                </span>
+            </td>
+            <td>
+                <a asp-action="ClaimStatus" asp-route-id="@claim.ClaimID" class="btn btn-sm btn-primary">View</a>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>

@@ -1,0 +1,19 @@
+﻿@model CMCS.Models.Claim
+
+<h2>Claim Report</h2>
+
+<div class="card p-3">
+
+    <h4>Lecturer Details</h4>
+    <p><strong>Name:</strong> @Model.Lecturer.FirstName @Model.Lecturer.LastName</p>
+    <p><strong>Email:</strong> @Model.Lecturer.Email</p>
+
+    <hr />
+
+    <h4>Claim Details</h4>
+    <p><strong>Hours:</strong> @Model.HoursWorked</p>
+    <p><strong>Rate:</strong> R @Model.HourlyRate</p>
+    <p><strong>Total Amount:</strong> R @Model.TotalAmount</p>
+    <p><strong>Date Submitted:</strong> @Model.SubmissionDate.ToShortDateString()</p>
+
+</div>

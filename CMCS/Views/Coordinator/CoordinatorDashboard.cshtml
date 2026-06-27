@@ -1,0 +1,41 @@
+﻿@model List<CMCS.Models.Claim>
+
+<div class="mb-4">
+    <a asp-controller="Coordinator" asp-action="VerifyClaim" class="btn btn-primary">
+        Verify or Reject Claims
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Pending Claims
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Lecturer</th>
+                    <th>Date</th>
+                    <th>Hours</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.Lecturer.FirstName @claim.Lecturer.LastName</td>
+                        <td>@claim.SubmissionDate</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>
+                            <span class="badge @(claim.Status == "Pending" ? "bg-warning text-dark" :
+                                                                                                                    claim.Status == "Verified" ? "bg-success" : "bg-danger")">
+                            @claim.Status
+                        </span>
+                    </td>
+                </tr>
+                                }
+            </tbody>
+        </table>
+    </div>
+</div>

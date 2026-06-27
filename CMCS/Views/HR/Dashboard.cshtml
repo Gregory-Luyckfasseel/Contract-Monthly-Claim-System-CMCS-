@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "HR Dashboard";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        HR Dashboard
+    </div>
+
+    <div class="card-body">
+        <div class="d-grid gap-3">
+
+            <a asp-controller="HR" asp-action="ApprovedClaims" class="btn btn-primary btn-lg">
+                View Approved Claims
+            </a>
+
+            <a asp-controller="HR" asp-action="ManageLecturers" class="btn btn-secondary btn-lg">
+                Manage Lecturer Information
+            </a>
+
+        </div>
+    </div>
+</div>
